@@ -17,3 +17,12 @@ app.listen(PORT, () => console.log(`Servidor corriendo en puerto ${PORT}`));
 
 const usuarioRoutes = require('./routes/usuarios');
 app.use('/api/usuarios', usuarioRoutes);
+
+const ticketRoutes = require('./routes/tickets');
+app.use('/api/tickets', ticketRoutes);
+
+const { scheduleCloseTicketsJob } = require('./jobs/closeTicketsJob');
+scheduleCloseTicketsJob();
+
+const errorHandler = require('./middleware/errorHandler');
+app.use(errorHandler);

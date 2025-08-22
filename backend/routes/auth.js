@@ -5,6 +5,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
 router.post('/login', async (req, res) => {
+    console.log('Body recibido:', req.body);
     const { usuario, password } = req.body;
 
     try {
